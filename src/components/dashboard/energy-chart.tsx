@@ -69,7 +69,7 @@ export function EnergyChart({ data }: EnergyChartProps) {
             />
             <ChartTooltip
               cursor={{ strokeDasharray: '3 3' }}
-              content={<ChartTooltipContent indicator="dot" />}
+              content={(props) => <ChartTooltipContent {...props} indicator="dot" />}
             />
             <Area
               type="monotone"
