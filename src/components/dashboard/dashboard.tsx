@@ -2,8 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import { Sun, Wind, Zap } from 'lucide-react';
-import { generateSensorData, generateEnergyHistory, mockAlerts } from '@/lib/data';
-import type { SensorData } from '@/lib/types';
+import { generateSensorData, generateEnergyHistory, generateMockAlerts } from '@/lib/data';
+import type { SensorData, Alert } from '@/lib/types';
 import { SystemStatus } from '@/components/dashboard/system-status';
 import { MetricCard } from '@/components/dashboard/metric-card';
 import { BatteryStatusCard } from '@/components/dashboard/battery-status-card';
@@ -14,10 +14,12 @@ import { Skeleton } from '@/components/ui/skeleton';
 export function Dashboard() {
   const [sensorData, setSensorData] = useState<SensorData | null>(null);
   const [energyHistory, setEnergyHistory] = useState<any[]>([]);
+  const [alerts, setAlerts] = useState<Alert[]>([]);
   
   useEffect(() => {
     setSensorData(generateSensorData());
     setEnergyHistory(generateEnergyHistory());
+    setAlerts(generateMockAlerts());
 
     const interval = setInterval(() => {
       setSensorData(generateSensorData());
@@ -67,7 +69,7 @@ export function Dashboard() {
           <EnergyChart data={energyHistory} />
         </div>
         <div className="xl:col-span-2">
-          <AlertsList alerts={mockAlerts} />
+          <AlertsList alerts={alerts} />
         </div>
       </div>
     </div>

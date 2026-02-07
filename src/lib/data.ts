@@ -35,7 +35,7 @@ export const generateSensorData = (): SensorData => {
 };
 
 
-export const mockAlerts: Alert[] = [
+export const generateMockAlerts = (): Alert[] => [
   {
     id: '1',
     timestamp: Date.now() - 3600000,
