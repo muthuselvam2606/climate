@@ -1,4 +1,4 @@
-import type { SensorData, Alert, User } from '@/lib/types';
+import type { SensorData, Alert, User, Microgrid } from '@/lib/types';
 
 // Helper to generate a random number within a range
 const randomBetween = (min: number, max: number, decimals = 2) => {
@@ -62,6 +62,50 @@ export const mockUser: User = {
   avatarUrl: 'https://picsum.photos/seed/user/100/100',
   role: 'Operator',
 };
+
+export const mockMicrogrids: Microgrid[] = [
+  {
+    id: 'mg-01',
+    name: 'Sunflower Farm',
+    location: 'Jaipur, Rajasthan',
+    status: 'Online',
+    peakPower: 150,
+    storageCapacity: 300,
+  },
+  {
+    id: 'mg-02',
+    name: 'Windy Valley',
+    location: 'Kanyakumari, Tamil Nadu',
+    status: 'Warning',
+    peakPower: 250,
+    storageCapacity: 500,
+  },
+  {
+    id: 'mg-03',
+    name: 'Mountain Hydro',
+    location: 'Shimla, Himachal Pradesh',
+    status: 'Online',
+    peakPower: 500,
+    storageCapacity: 1000,
+  },
+  {
+    id: 'mg-04',
+    name: 'Coastal Solar',
+    location: 'Goa',
+    status: 'Offline',
+    peakPower: 100,
+    storageCapacity: 200,
+  },
+    {
+    id: 'mg-05',
+    name: 'Riverbank Power',
+    location: 'Kolkata, West Bengal',
+    status: 'Online',
+    peakPower: 300,
+    storageCapacity: 600,
+  },
+];
+
 
 // For the chart
 export const generateEnergyHistory = (points = 30) => {

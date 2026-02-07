@@ -22,3 +22,12 @@ export type User = {
   avatarUrl: string;
   role: 'Admin' | 'Operator' | 'Viewer';
 };
+
+export type Microgrid = {
+  id: string;
+  name: string;
+  location: string;
+  status: 'Online' | 'Offline' | 'Warning';
+  peakPower: number; // in kW
+  storageCapacity: number; // in kWh
+};
