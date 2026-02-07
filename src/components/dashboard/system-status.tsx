@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useTransition } from 'react';
+import { useState, useEffect, useTransition, useCallback } from 'react';
 import { AlertTriangle, CheckCircle, XCircle, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -41,17 +41,16 @@ export function SystemStatus({ sensorData }: SystemStatusProps) {
   const [prediction, setPrediction] = useState<PredictSystemStatusOutput | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  const fetchPrediction = () => {
+  const fetchPrediction = useCallback(() => {
     startTransition(async () => {
       const result = await getSystemStatusPrediction(sensorData);
       setPrediction(result);
     });
-  };
+  }, [sensorData, startTransition]);
 
   useEffect(() => {
     fetchPrediction();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sensorData.timestamp]);
+  }, [fetchPrediction]);
 
   const status = prediction?.status || 'Warning';
   const config = statusConfig[status];
