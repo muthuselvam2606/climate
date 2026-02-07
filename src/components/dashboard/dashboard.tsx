@@ -39,12 +39,14 @@ export function Dashboard() {
           value={sensorData.solarGeneration.toFixed(1)}
           unit="kW"
           icon={Sun}
+          accentClassName="border-accent"
         />
         <MetricCard
           title="Wind Generation"
           value={sensorData.windGeneration.toFixed(1)}
           unit="kW"
           icon={Wind}
+          accentClassName="border-chart-4"
         />
         <BatteryStatusCard
           soc={sensorData.batterySoC}
@@ -57,6 +59,7 @@ export function Dashboard() {
           value={sensorData.loadConsumption.toFixed(1)}
           unit="kW"
           icon={Zap}
+          accentClassName="border-warning"
         />
       </div>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">

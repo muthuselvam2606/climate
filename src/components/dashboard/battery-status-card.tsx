@@ -17,8 +17,14 @@ export function BatteryStatusCard({ soc, temperature, voltage, current }: Batter
     return 'bg-primary';
   };
 
+  const getBorderColor = () => {
+    if (soc < 20) return 'border-destructive';
+    if (soc < 50) return 'border-warning';
+    return 'border-primary';
+  };
+
   return (
-    <Card>
+    <Card className={cn('border-t-4', getBorderColor())}>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className="text-sm font-medium">Battery Status</CardTitle>
         <BatteryCharging className="h-4 w-4 text-muted-foreground" />

@@ -1,7 +1,7 @@
 'use client';
 
 import { BarChart2 } from 'lucide-react';
-import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from 'recharts';
+import { Area, AreaChart, CartesianGrid, XAxis, YAxis, Tooltip } from 'recharts';
 import {
   Card,
   CardContent,
@@ -11,7 +11,6 @@ import {
 } from '@/components/ui/card';
 import {
   ChartContainer,
-  ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
 } from '@/components/ui/chart';
@@ -27,13 +26,13 @@ const chartConfig = {
   },
   wind: {
     label: 'Wind',
-    color: 'hsl(var(--accent))',
+    color: 'hsl(var(--chart-4))',
   },
 } satisfies ChartConfig;
 
 export function EnergyChart({ data }: EnergyChartProps) {
   return (
-    <Card>
+    <Card className="border-t-4 border-primary">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <BarChart2 className="h-5 w-5" />
@@ -67,27 +66,49 @@ export function EnergyChart({ data }: EnergyChartProps) {
               tickMargin={8}
               fontSize={12}
             />
-            <ChartTooltip
+            <Tooltip
               cursor={{ strokeDasharray: '3 3' }}
-              content={(props) => <ChartTooltipContent {...props} indicator="dot" />}
+              content={<ChartTooltipContent indicator="dot" />}
             />
+            <defs>
+              <linearGradient id="fillSolar" x1="0" y1="0" x2="0" y2="1">
+                <stop
+                  offset="5%"
+                  stopColor="var(--color-solar)"
+                  stopOpacity={0.8}
+                />
+                <stop
+                  offset="95%"
+                  stopColor="var(--color-solar)"
+                  stopOpacity={0.1}
+                />
+              </linearGradient>
+              <linearGradient id="fillWind" x1="0" y1="0" x2="0" y2="1">
+                <stop
+                  offset="5%"
+                  stopColor="var(--color-wind)"
+                  stopOpacity={0.8}
+                />
+                <stop
+                  offset="95%"
+                  stopColor="var(--color-wind)"
+                  stopOpacity={0.1}
+                />
+              </linearGradient>
+            </defs>
             <Area
               type="monotone"
               dataKey="solar"
               stroke="var(--color-solar)"
-              fillOpacity={0.4}
-              fill="var(--color-solar)"
               strokeWidth={2}
-              name="Solar"
+              fill="url(#fillSolar)"
             />
             <Area
               type="monotone"
               dataKey="wind"
               stroke="var(--color-wind)"
-              fillOpacity={0.4}
-              fill="var(--color-wind)"
               strokeWidth={2}
-              name="Wind"
+              fill="url(#fillWind)"
             />
           </AreaChart>
         </ChartContainer>

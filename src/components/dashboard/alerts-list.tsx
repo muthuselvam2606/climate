@@ -11,7 +11,7 @@ interface AlertsListProps {
 
 export function AlertsList({ alerts }: AlertsListProps) {
   return (
-    <Card>
+    <Card className="border-t-4 border-destructive">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
             <Bell className="h-5 w-5" />
