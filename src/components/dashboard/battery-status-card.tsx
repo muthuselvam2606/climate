@@ -13,7 +13,7 @@ interface BatteryStatusCardProps {
 export function BatteryStatusCard({ soc, temperature, voltage, current }: BatteryStatusCardProps) {
   const getProgressColor = () => {
     if (soc < 20) return 'bg-destructive';
-    if (soc < 50) return 'bg-yellow-500';
+    if (soc < 50) return 'bg-warning';
     return 'bg-primary';
   };
 

@@ -16,23 +16,23 @@ interface SystemStatusProps {
 const statusConfig = {
   Normal: {
     icon: CheckCircle,
-    color: 'bg-green-100 dark:bg-green-900/50',
-    textColor: 'text-green-800 dark:text-green-300',
-    borderColor: 'border-green-300 dark:border-green-800',
+    color: 'bg-primary/10 dark:bg-primary/20',
+    textColor: 'text-primary',
+    borderColor: 'border-primary/30',
     title: 'System Normal'
   },
   Warning: {
     icon: AlertTriangle,
-    color: 'bg-yellow-100 dark:bg-yellow-900/50',
-    textColor: 'text-yellow-800 dark:text-yellow-300',
-    borderColor: 'border-yellow-300 dark:border-yellow-800',
+    color: 'bg-warning/10 dark:bg-warning/20',
+    textColor: 'text-warning',
+    borderColor: 'border-warning/30',
     title: 'System Warning'
   },
   Critical: {
     icon: XCircle,
-    color: 'bg-red-100 dark:bg-red-900/50',
-    textColor: 'text-red-800 dark:text-red-300',
-    borderColor: 'border-red-300 dark:border-red-800',
+    color: 'bg-destructive/10 dark:bg-destructive/20',
+    textColor: 'text-destructive',
+    borderColor: 'border-destructive/30',
     title: 'System Critical'
   },
 };

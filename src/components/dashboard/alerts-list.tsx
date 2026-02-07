@@ -32,7 +32,7 @@ export function AlertsList({ alerts }: AlertsListProps) {
             {alerts.map((alert) => (
               <TableRow key={alert.id}>
                 <TableCell>
-                  <Badge variant={alert.severity === 'Critical' ? 'destructive' : 'secondary'} className={alert.severity === 'Warning' ? 'bg-yellow-500/80 text-yellow-foreground' : ''}>
+                  <Badge variant={alert.severity === 'Critical' ? 'destructive' : 'warning'}>
                     {alert.severity}
                   </Badge>
                 </TableCell>
