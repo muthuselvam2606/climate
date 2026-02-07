@@ -68,7 +68,7 @@ export function EnergyChart({ data }: EnergyChartProps) {
             />
             <Tooltip
               cursor={{ strokeDasharray: '3 3' }}
-              content={<ChartTooltipContent indicator="dot" />}
+              content={(props) => <ChartTooltipContent {...props} indicator="dot" />}
             />
             <defs>
               <linearGradient id="fillSolar" x1="0" y1="0" x2="0" y2="1">
