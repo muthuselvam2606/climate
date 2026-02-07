@@ -13,9 +13,9 @@ import { Sheet, SheetContent } from '../ui/sheet';
 
 const navItems = [
   { href: '/', icon: Home, label: 'Dashboard' },
-  { href: '#', icon: BarChart2, label: 'Analytics' },
-  { href: '#', icon: Bell, label: 'Alerts', badge: '3' },
-  { href: '#', icon: LayoutGrid, label: 'Microgrids' },
+  { href: '/analytics', icon: BarChart2, label: 'Analytics' },
+  { href: '/alerts', icon: Bell, label: 'Alerts', badge: '3' },
+  { href: '/microgrids', icon: LayoutGrid, label: 'Microgrids' },
 ];
 
 const bottomNavItems = [
