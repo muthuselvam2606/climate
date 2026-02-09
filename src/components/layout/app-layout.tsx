@@ -13,6 +13,7 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
 import { cn } from '@/lib/utils';
 import { AppLayoutContent } from './app-layout-content';
+import { ThemeSwitcher } from './theme-switcher';
 
 const navItems = [
   { href: '/', icon: Home, label: 'Dashboard' },
@@ -50,6 +51,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
               <span className="text-lg font-semibold font-headline">Microgrid Monitor</span>
             </div>
             <div className="ml-auto flex items-center gap-2">
+              <ThemeSwitcher />
               <Button variant="ghost" size="icon" className="rounded-full">
                 <Bell className="h-5 w-5" />
                 <span className="sr-only">Notifications</span>
