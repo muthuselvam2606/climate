@@ -1,7 +1,7 @@
 'use client';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { Sidebar, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '@/components/ui/sidebar';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -23,13 +23,14 @@ const navItems = [
 ];
 
 const bottomNavItems = [
-    { href: '#', icon: UserIcon, label: 'Users' },
-    { href: '#', icon: Settings, label: 'Settings' },
+    { href: '/users', icon: UserIcon, label: 'Users' },
+    { href: '/settings', icon: Settings, label: 'Settings' },
 ];
 
 export function AppLayout({ children }: { children: ReactNode }) {
   const isMobile = useIsMobile();
   const pathname = usePathname();
+  const router = useRouter();
   
   if (isMobile) {
     return (
@@ -52,7 +53,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
             </div>
             <div className="ml-auto flex items-center gap-2">
               <ThemeSwitcher />
-              <Button variant="ghost" size="icon" className="rounded-full">
+              <Button variant="ghost" size="icon" className="rounded-full" onClick={() => router.push('/alerts')}>
                 <Bell className="h-5 w-5" />
                 <span className="sr-only">Notifications</span>
               </Button>
@@ -68,8 +69,8 @@ export function AppLayout({ children }: { children: ReactNode }) {
                 <DropdownMenuContent align="end">
                   <DropdownMenuLabel>My Account</DropdownMenuLabel>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem>Settings</DropdownMenuItem>
-                  <DropdownMenuItem>Logout</DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => router.push('/settings')}>Settings</DropdownMenuItem>
+                  <DropdownMenuItem disabled>Logout</DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             </div>
@@ -110,7 +111,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
           <SidebarMenu className="w-full mt-auto">
             {bottomNavItems.map((item) => (
                 <SidebarMenuItem key={item.label}>
-                    <SidebarMenuButton href={item.href} tooltip={item.label} className="justify-start">
+                    <SidebarMenuButton href={item.href} tooltip={item.label} className="justify-start" isActive={pathname.startsWith(item.href)}>
                     <item.icon />
                     <span>{item.label}</span>
                     </SidebarMenuButton>
@@ -157,14 +158,17 @@ function MobileSidebar() {
             </div>
             <div className="mt-auto border-t p-4">
                 <SidebarMenu className="w-full">
-                    {bottomNavItems.map((item) => (
+                    {bottomNavItems.map((item) => {
+                      const isActive = pathname.startsWith(item.href);
+                      return (
                         <SidebarMenuItem key={item.label}>
-                            <Link href={item.href} className="flex items-center gap-4 rounded-lg px-3 py-2 text-muted-foreground hover:text-primary">
+                            <Link href={item.href} className={cn("flex items-center gap-4 rounded-lg px-3 py-2 text-muted-foreground hover:text-primary", isActive && "bg-sidebar-accent text-sidebar-accent-foreground")}>
                                 <item.icon className="h-5 w-5"/>
                                 <span>{item.label}</span>
                             </Link>
                         </SidebarMenuItem>
-                    ))}
+                      );
+                    })}
                 </SidebarMenu>
             </div>
         </>

@@ -1,5 +1,6 @@
 'use client';
 import type { ReactNode } from 'react';
+import { useRouter } from 'next/navigation';
 import { SidebarInset } from '@/components/ui/sidebar';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -10,12 +11,13 @@ import { ThemeSwitcher } from './theme-switcher';
 
 
 export function AppLayoutContent({ children }: { children: ReactNode }) {
+    const router = useRouter();
     return (
         <SidebarInset>
             <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background px-4 md:px-6">
                 <div className="flex w-full items-center justify-end gap-2">
                     <ThemeSwitcher />
-                    <Button variant="ghost" size="icon" className="rounded-full">
+                    <Button variant="ghost" size="icon" className="rounded-full" onClick={() => router.push('/alerts')}>
                         <Bell className="h-5 w-5" />
                         <span className="sr-only">Toggle notifications</span>
                     </Button>
@@ -32,8 +34,8 @@ export function AppLayoutContent({ children }: { children: ReactNode }) {
                         <DropdownMenuContent align="end">
                         <DropdownMenuLabel>My Account</DropdownMenuLabel>
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem>Settings</DropdownMenuItem>
-                        <DropdownMenuItem>Logout</DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => router.push('/settings')}>Settings</DropdownMenuItem>
+                        <DropdownMenuItem disabled>Logout</DropdownMenuItem>
                         </DropdownMenuContent>
                     </DropdownMenu>
                 </div>
